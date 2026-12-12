@@ -1,0 +1,370 @@
+.change-language-div{
+    position: absolute;
+    top: 75%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+}
+.custom-ul-style {
+    /* Add your custom styles here */
+    list-style: none; /* Remove default list bullets */
+    padding: 0; /* Remove default padding */
+    /* Add any other styles you need */
+}
+.custom-ul-style  li {
+    display: inline-block;
+    margin-right: 10px; /* Add some spacing between the list items */
+}
+.custom-ul-style  li a{
+    color: #858796!important;
+    text-decoration: none;
+    font-size: large;
+}
+
+/* ==========================================================================
+   Global RTL & Responsive Layout Improvements
+   ========================================================================== */
+
+html[dir="rtl"] body {
+    text-align: right;
+}
+
+#wrapper #content-wrapper {
+    min-width: 0;
+}
+
+/* Fix RTL desktop collapsed sidebar submenu alignment */
+html[dir="rtl"] .sidebar .nav-item .collapse {
+    z-index: 1050;
+}
+
+@media (min-width: 768px) {
+    html[dir="rtl"] .sidebar.toggled .nav-item .collapse {
+        right: calc(6.5rem + 1.5rem / 2);
+        left: auto;
+    }
+}
+
+/* Mobile Off-Canvas Sidebar (< 768px) */
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.45);
+    z-index: 1040;
+}
+
+.sidebar-backdrop.active {
+    display: block;
+}
+
+@media (max-width: 767.98px) {
+    body.sidebar-mobile-open {
+        overflow: hidden;
+    }
+
+    html[dir="rtl"] .sidebar,
+    html[dir="rtl"] .sidebar.toggled {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 15.5rem !important;
+        min-height: 100vh;
+        z-index: 1050;
+        overflow-y: auto;
+        overflow-x: hidden;
+        transition: transform 0.25s ease, visibility 0.25s ease;
+    }
+
+    html[dir="rtl"] .sidebar:not(.toggled) {
+        transform: translateX(0);
+        visibility: visible;
+        box-shadow: -4px 0 24px rgba(0, 0, 0, 0.2);
+    }
+
+    html[dir="rtl"] .sidebar.toggled {
+        transform: translateX(100%);
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    /* Full readable sidebar items inside mobile drawer */
+    html[dir="rtl"] .sidebar:not(.toggled) .sidebar-brand {
+        justify-content: space-between !important;
+        padding: 1rem 1.25rem;
+    }
+
+    html[dir="rtl"] .sidebar:not(.toggled) .sidebar-brand .sidebar-brand-text {
+        display: inline;
+        font-size: 0.95rem;
+    }
+
+    html[dir="rtl"] .sidebar:not(.toggled) .nav-item .nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.65rem;
+        width: 100%;
+        text-align: right;
+        padding: 0.85rem 1.15rem;
+    }
+
+    html[dir="rtl"] .sidebar:not(.toggled) .nav-item .nav-link span {
+        display: inline;
+        font-size: 0.9rem;
+    }
+
+    html[dir="rtl"] .sidebar:not(.toggled) .nav-item .nav-link i {
+        font-size: 0.95rem;
+        width: 1.25rem;
+        text-align: center;
+    }
+
+    html[dir="rtl"] .sidebar:not(.toggled) .nav-item .nav-link[data-toggle="collapse"]::after {
+        margin-right: auto;
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+        content: '\f107';
+    }
+
+    html[dir="rtl"] .sidebar:not(.toggled) .nav-item .nav-link[data-toggle="collapse"].collapsed::after {
+        content: '\f104';
+    }
+
+    html[dir="rtl"] .sidebar:not(.toggled) .nav-item .collapse,
+    html[dir="rtl"] .sidebar:not(.toggled) .nav-item .collapsing {
+        position: relative;
+        right: auto;
+        left: auto;
+        top: auto;
+        margin: 0 1rem 0.5rem;
+        animation: none;
+    }
+
+    html[dir="rtl"] .sidebar:not(.toggled) .nav-item .collapse .collapse-inner,
+    html[dir="rtl"] .sidebar:not(.toggled) .nav-item .collapsing .collapse-inner {
+        box-shadow: none;
+        min-width: 0;
+    }
+}
+
+/* Responsive Topbar */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .topbar .navbar-search {
+        width: 13rem;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .topbar .navbar-search {
+        width: 16rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .topbar {
+        height: 3.75rem;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    .topbar .nav-item .nav-link {
+        height: 3.75rem;
+        padding: 0 0.5rem;
+    }
+
+    .topbar .topbar-divider {
+        margin: auto 0.4rem;
+    }
+
+    .topbar .dropdown .dropdown-menu {
+        position: fixed;
+        top: 3.75rem;
+        left: 0.75rem !important;
+        right: 0.75rem !important;
+        width: auto !important;
+        max-width: calc(100vw - 1.5rem);
+    }
+
+    .topbar .navbar-search {
+        width: 100%;
+    }
+}
+
+/* Responsive Container Padding */
+@media (max-width: 575.98px) {
+    .container-fluid {
+        padding-right: 0.75rem;
+        padding-left: 0.75rem;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .container-fluid {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+}
+
+/* Responsive Card Headers */
+.card-header-responsive {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.card-header-responsive .card-header-actions {
+    margin-right: auto;
+    margin-left: 0 !important;
+}
+
+@media (max-width: 479.98px) {
+    .card-header-responsive {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .card-header-responsive .card-header-actions {
+        width: 100%;
+        margin-right: 0 !important;
+    }
+
+    .card-header-responsive .card-header-actions .btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+    }
+}
+
+/* Responsive Tables: Tablet & Desktop */
+.responsive-table th,
+.responsive-table td {
+    vertical-align: middle;
+}
+
+@media (min-width: 768px) {
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .responsive-table th {
+        white-space: nowrap;
+    }
+
+    .responsive-table td.no-wrap,
+    .responsive-table td:last-child {
+        white-space: nowrap;
+    }
+}
+
+/* Responsive Tables: Mobile Stacked Cards (< 768px) */
+@media (max-width: 767.98px) {
+    .table-responsive-cards {
+        overflow-x: visible;
+        border: 0;
+    }
+
+    .responsive-table {
+        margin-bottom: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    .responsive-table thead {
+        display: none;
+    }
+
+    .responsive-table tbody {
+        display: block;
+        padding: 0.75rem;
+        background-color: #f8f9fc;
+    }
+
+    .responsive-table tbody tr {
+        display: block;
+        background: #ffffff;
+        border: 1px solid #e3e6f0;
+        border-radius: 0.5rem;
+        box-shadow: 0 0.125rem 0.3rem rgba(58, 59, 69, 0.06);
+        margin-bottom: 0.75rem;
+        padding: 0.25rem 0.75rem;
+    }
+
+    .responsive-table tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    .responsive-table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.55rem 0.15rem;
+        border-top: 0;
+        border-bottom: 1px solid #f1f3f8;
+        text-align: left;
+        font-size: 0.9rem;
+        word-break: break-word;
+    }
+
+    .responsive-table tbody td:last-child {
+        border-bottom: 0;
+    }
+
+    .responsive-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: #4e73df;
+        text-align: right;
+        flex-shrink: 0;
+        font-size: 0.82rem;
+    }
+
+    .responsive-table tbody tr.empty-row {
+        padding: 1.5rem 0.75rem;
+    }
+
+    .responsive-table tbody tr.empty-row td {
+        display: block;
+        text-align: center;
+        border-bottom: 0;
+    }
+
+    .responsive-table tbody tr.empty-row td::before {
+        content: none;
+    }
+
+    .responsive-table tbody td .btn-group {
+        display: inline-flex;
+        gap: 0.25rem;
+    }
+
+    .responsive-table tbody td .btn-group > .btn {
+        border-radius: 0.25rem !important;
+    }
+}
+
+/* Pagination & Form Responsive Polish */
+.pagination-wrapper .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 0;
+    gap: 0.25rem;
+}
+
+@media (max-width: 575.98px) {
+    .form-control {
+        font-size: 1rem;
+    }
+
+    .form-actions-responsive .btn {
+        width: 100%;
+    }
+}
+
+
