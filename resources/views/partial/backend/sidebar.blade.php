@@ -14,17 +14,39 @@
 
     <hr class="sidebar-divider my-0">
 
+    {{-- الأصناف --}}
+    @canany(['عرض الأصناف', 'إنشاء الأصناف', 'تعديل الأصناف', 'حذف الأصناف'])
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCategories"
+               aria-expanded="false" aria-controls="collapseCategories">
+                <i class="fas fa-tags"></i>
+                <span>الأصناف</span>
+            </a>
+            <div id="collapseCategories" class="collapse" aria-labelledby="headingCategories" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" href="{{ route('admin.product_categories.index') }}">كل الأصناف</a>
+                    @can('إنشاء الأصناف')
+                        <a class="collapse-item" href="{{ route('admin.product_categories.create') }}">إضافة صنف جديد</a>
+                    @endcan
+                </div>
+            </div>
+        </li>
+    @endcanany
+
     {{-- المنتجات --}}
     @canany(['عرض المنتجات', 'إنشاء المنتجات', 'تعديل المنتجات', 'حذف المنتجات'])
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProducts"
                aria-expanded="false" aria-controls="collapseProducts">
                 <i class="fas fa-box"></i>
-                <span>المنتجات(DTS)</span>
+                <span>المنتجات</span>
             </a>
             <div id="collapseProducts" class="collapse" aria-labelledby="headingProducts" data-parent="#accordionSidebar">
                 <div class="bg-white py-2 collapse-inner rounded">
                     <a class="collapse-item" href="{{ route('admin.products.index') }}">كل المنتجات</a>
+                    @can('إنشاء المنتجات')
+                        <a class="collapse-item" href="{{ route('admin.products.create') }}">إضافة منتج جديد</a>
+                    @endcan
                 </div>
             </div>
         </li>

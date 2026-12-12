@@ -7,40 +7,80 @@ use Illuminate\Database\Seeder;
 
 class ProductCategorySeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
-    public function run()
+    public function run(): void
     {
-        $clothes = ProductCategory::create(['name'=>'Clothes','cover'=>'clothes.jgp','status'=>true,'parent_id'=>null]);
-        ProductCategory::create(['name'=>'Women\'s T-Shirts','cover'=>'clothes.jgp','status'=>true,'parent_id'=>$clothes->id]);
-        ProductCategory::create(['name'=>'Men\'s T-Shirts','cover'=>'clothes.jgp','status'=>true,'parent_id'=>$clothes->id]);
-        ProductCategory::create(['name'=>'Dresses','cover'=>'clothes.jgp','status'=>true,'parent_id'=>$clothes->id]);
-        ProductCategory::create(['name'=>'Novelty socks','cover'=>'clothes.jgp','status'=>true,'parent_id'=>$clothes->id]);
-        ProductCategory::create(['name'=>'Men\'s sunglasses','cover'=>'clothes.jgp','status'=>true,'parent_id'=>$clothes->id]);
-        ProductCategory::create(['name'=>'Women\'s sunglasses','cover'=>'clothes.jgp','status'=>true,'parent_id'=>$clothes->id]);
+        $tree = [
+            [
+                'name' => 'الكتب التعليمية والدراسية',
+                'description' => 'الكتب الخارجية لجميع المراحل التعليمية ودور النشر المعتمدة.',
+                'sort_order' => 1,
+                'children' => [
+                    ['name' => 'كتب تأسيس الأطفال (KG)', 'description' => 'كتب تأسيس الحروف والأرقام واللغات لمرحلة رياض الأطفال.'],
+                    ['name' => 'المرحلة الابتدائية', 'description' => 'الكتب الخارجية للمرحلة الابتدائية بجميع صفوفها.'],
+                    ['name' => 'المرحلة الإعدادية', 'description' => 'كتب الشرح والتدريبات للمرحلة الإعدادية.'],
+                    ['name' => 'المرحلة الثانوية', 'description' => 'كتب ومراجعات الثانوية العامة للشعبتين العلمية والأدبية.'],
+                    ['name' => 'التعليم الأزهري', 'description' => 'كتب ومراجعات المعاهد الأزهرية لمختلف المراحل.'],
+                    ['name' => 'المراجعات النهائية والامتحانات', 'description' => 'بوكليت المراجعات والامتحانات النهائية.'],
+                ],
+            ],
+            [
+                'name' => 'الأدوات المدرسية والمكتبية',
+                'description' => 'مستلزمات الدراسة والمكاتب من كراسات وأقلام وأدوات هندسية.',
+                'sort_order' => 2,
+                'children' => [
+                    ['name' => 'كراسات وكشاكيل', 'description' => 'كراسات وكشاكيل سلك وعادية بمقاسات متنوعة.'],
+                    ['name' => 'أقلام وأدوات هندسية', 'description' => 'أقلام جاف ورصاص وألوان وأدوات هندسية.'],
+                    ['name' => 'حقائب ومقالم مدرسية', 'description' => 'شنط مدرسية ومقالم بتصميمات متنوعة.'],
+                ],
+            ],
+            [
+                'name' => 'البخور والعطور',
+                'description' => 'تشكيلة مختارة من البخور الطبيعي والمعمول والمباخر والعطور الشرقية.',
+                'sort_order' => 3,
+                'children' => [
+                    ['name' => 'بخور العود والمعمول', 'description' => 'بخور عود ملكي ومعمول فاخر بروائح ثابتة.'],
+                    ['name' => 'المباخر والفحم', 'description' => 'مباخر خشبية وكهربائية وفحم سريع الاشتعال.'],
+                    ['name' => 'المسك والعطور الشرقية', 'description' => 'مسك الطهارة ودهن العود والزيوت العطرية.'],
+                ],
+            ],
+            [
+                'name' => 'الكتب الدينية والثقافية',
+                'description' => 'المصاحف الشريفة وكتب التفسير والأذكار والثقافة العامة.',
+                'sort_order' => 4,
+                'children' => [
+                    ['name' => 'المصاحف الشريفة', 'description' => 'مصاحف بمقاسات وألوان متنوعة مع التجويد.'],
+                    ['name' => 'كتب التفسير والأذكار', 'description' => 'كتب التفسير والحديث وحصن المسلم والأذكار.'],
+                ],
+            ],
+            [
+                'name' => 'الهدايا والإكسسوارات',
+                'description' => 'أطقم الهدايا والفواصل والمستلزمات المتنوعة.',
+                'sort_order' => 5,
+                'children' => [
+                    ['name' => 'أطقم هدايا ومصاحف', 'description' => 'بوكسات هدايا تجمع المصاحف والبخور والسبح.'],
+                    ['name' => 'فواصل كتب وإكسسوارات', 'description' => 'فواصل كتب ومذكرات وتنظيم مكتبي.'],
+                ],
+            ],
+        ];
 
-        $shoes = ProductCategory::create(['name'=>'Shoes','cover'=>'shoes.jgp','status'=>true,'parent_id'=>null]);
-        ProductCategory::create(['name'=>'Women\'s shoes','cover'=>'shoes.jgp','status'=>true,'parent_id'=>$shoes->id]);
-        ProductCategory::create(['name'=>'Men\'s shoes','cover'=>'shoes.jgp','status'=>true,'parent_id'=>$shoes->id]);
-        ProductCategory::create(['name'=>'Boy\'s shoes','cover'=>'shoes.jgp','status'=>true,'parent_id'=>$shoes->id]);
-        ProductCategory::create(['name'=>'Girls\'s sunglasses','cover'=>'clothes.jgp','status'=>true,'parent_id'=>$shoes->id]);
+        foreach ($tree as $item) {
+            $parent = ProductCategory::create([
+                'name' => $item['name'],
+                'description' => $item['description'],
+                'status' => true,
+                'sort_order' => $item['sort_order'],
+                'parent_id' => null,
+            ]);
 
-        $watches = ProductCategory::create(['name'=>'Watches','cover'=>'shoes.jgp','status'=>true,'parent_id'=>null]);
-        ProductCategory::create(['name'=>'Women\'s Watches','cover'=>'shoes.jgp','status'=>true,'parent_id'=>$watches->id]);
-        ProductCategory::create(['name'=>'Men\'s Watches','cover'=>'shoes.jgp','status'=>true,'parent_id'=>$watches->id]);
-        ProductCategory::create(['name'=>'Boy\'s Watches','cover'=>'shoes.jgp','status'=>true,'parent_id'=>$watches->id]);
-        ProductCategory::create(['name'=>'Girls\'s Watches','cover'=>'shoes.jgp','status'=>true,'parent_id'=>$watches->id]);
-
-        $electronics = ProductCategory::create(['name'=>'Electronics','cover'=>'electronics.jgp','status'=>true,'parent_id'=>null]);
-        ProductCategory::create(['name'=>'Electronics','cover'=>'electronics.jgp','status'=>true,'parent_id'=>$electronics->id]);
-        ProductCategory::create(['name'=>'USB Flash drives','cover'=>'electronics.jgp','status'=>true,'parent_id'=>$electronics->id]);
-        ProductCategory::create(['name'=>'Headphones','cover'=>'electronics.jgp','status'=>true,'parent_id'=>$electronics->id]);
-        ProductCategory::create(['name'=>'Portable speakers','cover'=>'electronics.jgp','status'=>true,'parent_id'=>$electronics->id]);
-        ProductCategory::create(['name'=>'Cell Phone bluetooth headsets','cover'=>'electronics.jgp','status'=>true,'parent_id'=>$electronics->id]);
-        ProductCategory::create(['name'=>'Keyboards','cover'=>'electronics.jgp','status'=>true,'parent_id'=>$electronics->id]);
-
+            foreach ($item['children'] as $index => $child) {
+                ProductCategory::create([
+                    'name' => $child['name'],
+                    'description' => $child['description'],
+                    'status' => true,
+                    'sort_order' => $index + 1,
+                    'parent_id' => $parent->id,
+                ]);
+            }
+        }
     }
 }

@@ -5,88 +5,125 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Backend\ProductRequest;
 use App\Models\Product;
+use App\Models\ProductCategory;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $products = Product::with('category')
+            ->when($request->filled('q'), function ($query) use ($request) {
+                $q = $request->string('q')->trim();
+                $query->where(function ($sub) use ($q) {
+                    $sub->where('name', 'like', "%{$q}%")
+                        ->orWhere('product_name', 'like', "%{$q}%")
+                        ->orWhere('product_code', 'like', "%{$q}%")
+                        ->orWhere('brand_or_publisher', 'like', "%{$q}%");
+                });
+            })
+            ->when($request->filled('category_id'), function ($query) use ($request) {
+                $query->where('product_category_id', $request->input('category_id'));
+            })
+            ->when($request->filled('product_type'), function ($query) use ($request) {
+                $query->where('product_type', $request->input('product_type'));
+            })
+            ->when($request->filled('status'), function ($query) use ($request) {
+                $query->where('status', (bool) $request->input('status'));
+            })
+            ->latest('id')
+            ->paginate(10);
 
-        $products = Product::latest()->paginate(10);
-        return view('backend.products.index', compact('products'));
+        $categories = ProductCategory::with('children')->main()->orderBy('sort_order')->get();
+        $productTypes = Product::PRODUCT_TYPES;
+
+        return view('backend.products.index', compact('products', 'categories', 'productTypes'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
+        $categories = ProductCategory::with('children')->main()->orderBy('sort_order')->get();
+        $productTypes = Product::PRODUCT_TYPES;
 
-        return view('backend.products.create');
+        return view('backend.products.create', compact('categories', 'productTypes'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(ProductRequest $request)
     {
-        Product::create($request->all());
+        $data = $request->validated();
+        $data['product_name'] = $data['name'];
+        $data['featured'] = $request->boolean('featured');
+
+        if ($request->hasFile('cover')) {
+            $data['cover'] = $this->uploadCover($request->file('cover'));
+        }
+
+        Product::create($data);
 
         return redirect()->route('admin.products.index')->with('success', 'تم إنشاء المنتج بنجاح');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+    public function show($id)
+    {
+        $product = Product::with('category')->findOrFail($id);
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+        return view('backend.products.show', compact('product'));
+    }
+
     public function edit($id)
     {
         $product = Product::findOrFail($id);
-        return view('backend.products.edit', compact('product'));
+        $categories = ProductCategory::with('children')->main()->orderBy('sort_order')->get();
+        $productTypes = Product::PRODUCT_TYPES;
+
+        return view('backend.products.edit', compact('product', 'categories', 'productTypes'));
     }
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function update(ProductRequest $request, $id)
     {
-        $Product = Product::findOrFail($id);
+        $product = Product::findOrFail($id);
+        $data = $request->validated();
+        $data['product_name'] = $data['name'];
+        $data['featured'] = $request->boolean('featured');
 
-        $Product->update($request->all());
+        if ($request->hasFile('cover')) {
+            $this->deleteCover($product->cover);
+            $data['cover'] = $this->uploadCover($request->file('cover'));
+        }
 
-        return redirect()->route('admin.products.index')->with('success', 'تم تحديث المنتج  بنجاح');
+        $product->update($data);
+
+        return redirect()->route('admin.products.index')->with('success', 'تم تحديث المنتج بنجاح');
     }
 
+    public function destroy($id)
+    {
+        $product = Product::findOrFail($id);
+        $this->deleteCover($product->cover);
+        $product->delete();
 
+        return redirect()->route('admin.products.index')->with('success', 'تم حذف المنتج بنجاح');
+    }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
- public function destroy($id)
-{
-    $Product = Product::findOrFail($id);
+    private function uploadCover($file): string
+    {
+        $dir = public_path('uploads/products');
+        if (!File::isDirectory($dir)) {
+            File::makeDirectory($dir, 0755, true);
+        }
 
-    $Product->delete();
+        $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+        $file->move($dir, $filename);
 
-    return redirect()->route('admin.products.index')->with('success', 'تم حذف أمر المنتج بنجاح');
-}
+        return 'uploads/products/' . $filename;
+    }
+
+    private function deleteCover(?string $coverPath): void
+    {
+        if ($coverPath && str_starts_with($coverPath, 'uploads/') && File::exists(public_path($coverPath))) {
+            File::delete(public_path($coverPath));
+        }
+    }
 }

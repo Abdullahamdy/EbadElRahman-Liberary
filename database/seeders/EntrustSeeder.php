@@ -8,11 +8,14 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 
 class EntrustSeeder extends Seeder
 {
     public function run()
     {
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+
         $faker = Factory::create();
 
         // Create Roles
@@ -67,7 +70,7 @@ class EntrustSeeder extends Seeder
             $randCustomer = User::create([
                 'first_name' => $faker->firstName,
                 'last_name' => $faker->lastName,
-                'username' => $faker->userName,
+                'username' => $faker->unique()->userName,
                 'email' => $faker->unique()->safeEmail,
                 'email_verified_at' => now(),
                 'mobile' => '0100046' . $faker->numberBetween(1000000, 9999999),
@@ -78,25 +81,55 @@ class EntrustSeeder extends Seeder
             $randCustomer->assignRole($customerRole);
         }
 
-        // Permissions
-        $actions = ['عرض', 'إنشاء', 'تعديل', 'حذف'];
+        // Route-mapped Permissions
+        $modules = [
+            'الأصناف' => [
+                'عرض' => 'admin.product_categories.index',
+                'إنشاء' => 'admin.product_categories.create',
+                'تعديل' => 'admin.product_categories.edit',
+                'حذف' => 'admin.product_categories.destroy',
+            ],
+            'المنتجات' => [
+                'عرض' => 'admin.products.index',
+                'إنشاء' => 'admin.products.create',
+                'تعديل' => 'admin.products.edit',
+                'حذف' => 'admin.products.destroy',
+            ],
+            'أوامر التصنيع' => [
+                'عرض' => 'admin.manufacturing-order.index',
+                'إنشاء' => 'admin.manufacturing-order.create',
+                'تعديل' => 'admin.manufacturing-order.edit',
+                'حذف' => 'admin.manufacturing-order.destroy',
+            ],
+            'الأدوار' => [
+                'عرض' => 'admin.roles.index',
+                'إنشاء' => 'admin.roles.create',
+                'تعديل' => 'admin.roles.edit',
+                'حذف' => 'admin.roles.destroy',
+            ],
+        ];
 
-        // 1. Permissions for "المنتجات"
-        foreach ($actions as $action) {
-            $perm = Permission::create(['name' => $action . ' المنتجات']);
-            $adminRole->givePermissionTo($perm);
-            $customerRole->givePermissionTo($perm); // give to customers
-        }
+        foreach ($modules as $moduleLabel => $actions) {
+            foreach ($actions as $action => $routeName) {
+                $permName = $action . ' ' . $moduleLabel;
+                $perm = Permission::create([
+                    'name' => $permName,
+                    'display_name' => $permName,
+                    'language' => 'ar',
+                    'for' => $routeName,
+                    'guard_name' => 'web',
+                ]);
 
-        // 2. Permissions for "أوامر التصنيع"
-        foreach ($actions as $action) {
-            $perm = Permission::create(['name' => $action . ' أوامر التصنيع']);
-            $adminRole->givePermissionTo($perm);
-            $supervisorRole->givePermissionTo($perm); // give to supervisors
-        }
-        foreach ($actions as $action) {
-            $perm = Permission::create(['name' => $action . ' الأدوار']);
-            $adminRole->givePermissionTo($perm);
+                $adminRole->givePermissionTo($perm);
+
+                if (in_array($moduleLabel, ['الأصناف', 'المنتجات', 'أوامر التصنيع'], true)) {
+                    $supervisorRole->givePermissionTo($perm);
+                }
+
+                if ($action === 'عرض' && in_array($moduleLabel, ['الأصناف', 'المنتجات'], true)) {
+                    $customerRole->givePermissionTo($perm);
+                }
+            }
         }
     }
 }

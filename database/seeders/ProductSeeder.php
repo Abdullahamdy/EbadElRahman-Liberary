@@ -4,39 +4,200 @@ namespace Database\Seeders;
 
 use App\Models\Product;
 use App\Models\ProductCategory;
-use Faker\Factory;
 use Illuminate\Database\Seeder;
 
 class ProductSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
-    public function run()
+    public function run(): void
     {
-        $faker = Factory::create();
-        $category = ProductCategory::whereNotNull('parent_id')->pluck('id');
-        for ($i = 0; $i <= 1000; $i++) {
-            $product [] = [
-                'name' =>$faker->sentence(2,true),
-                'slug' =>$faker->unique()->slug(2,true),
-                'description'=>$faker->paragraph(),
-                'price' =>$faker->numberBetween(5,200),
-                'quantity' =>$faker->numberBetween(10,100),
-                'product_category_id' =>$category->random(),
-                'featured' =>rand(0,1),
-                'status' =>true,
-                'created_at' =>now(),
-                'updated_at' =>now(),
+        $categories = ProductCategory::pluck('id', 'name');
 
-            ];
+        $products = [
+            [
+                'product_code' => 'BK-SEC-001',
+                'name' => 'كتاب الامتحان في اللغة العربية - الصف الثالث الثانوي',
+                'product_category_id' => $categories['المرحلة الثانوية'] ?? null,
+                'product_type' => 'book',
+                'brand_or_publisher' => 'دار الامتحان للنشر',
+                'author_or_origin' => 'نخبة من خبراء المادة',
+                'stage_or_grade' => 'الثالث الثانوي',
+                'subject' => 'اللغة العربية',
+                'description' => 'كتاب الشرح والتدريبات الشاملة في اللغة العربية للصف الثالث الثانوي وفق أحدث تعديلات الوزارة.',
+                'price' => 240.00,
+                'discount_price' => 210.00,
+                'quantity' => 50,
+                'weight' => 650.00,
+                'unit' => 'كتاب',
+                'featured' => true,
+                'status' => true,
+            ],
+            [
+                'product_code' => 'BK-SEC-002',
+                'name' => 'كتاب المعاصر Mathematics - الصف الثاني الثانوي',
+                'product_category_id' => $categories['المرحلة الثانوية'] ?? null,
+                'product_type' => 'book',
+                'brand_or_publisher' => 'سلسلة المعاصر',
+                'author_or_origin' => 'خبراء الرياضيات',
+                'stage_or_grade' => 'الثاني الثانوي',
+                'subject' => 'Mathematics',
+                'description' => 'شرح وتدريبات متكاملة في الرياضيات لغات للصف الثاني الثانوي.',
+                'price' => 220.00,
+                'discount_price' => 195.00,
+                'quantity' => 35,
+                'weight' => 580.00,
+                'unit' => 'كتاب',
+                'featured' => true,
+                'status' => true,
+            ],
+            [
+                'product_code' => 'BK-PRI-003',
+                'name' => 'كتاب سلاح التلميذ في العلوم - الصف الخامس الابتدائي',
+                'product_category_id' => $categories['المرحلة الابتدائية'] ?? null,
+                'product_type' => 'book',
+                'brand_or_publisher' => 'سلاح التلميذ',
+                'author_or_origin' => 'مؤسسة سلاح التلميذ',
+                'stage_or_grade' => 'الخامس الابتدائي',
+                'subject' => 'العلوم',
+                'description' => 'شرح مبسط وتمارين شاملة وتقييمات شهرية للمنهج الجديد.',
+                'price' => 145.00,
+                'discount_price' => 125.00,
+                'quantity' => 70,
+                'weight' => 420.00,
+                'unit' => 'كتاب',
+                'featured' => false,
+                'status' => true,
+            ],
+            [
+                'product_code' => 'BK-KG-004',
+                'name' => 'سلسلة أسس طفلك صح - تأسيس اللغة العربية KG1',
+                'product_category_id' => $categories['كتب تأسيس الأطفال (KG)'] ?? null,
+                'product_type' => 'book',
+                'brand_or_publisher' => 'أسس طفلك صح',
+                'author_or_origin' => 'سلسلة التأسيس',
+                'stage_or_grade' => 'KG1',
+                'subject' => 'تأسيس عربي',
+                'description' => 'تدريبات ممتعة لتعليم الحروف الأبجدية والكتابة للأطفال.',
+                'price' => 85.00,
+                'discount_price' => 75.00,
+                'quantity' => 80,
+                'weight' => 250.00,
+                'unit' => 'كتاب',
+                'featured' => false,
+                'status' => true,
+            ],
+            [
+                'product_code' => 'BKH-001',
+                'name' => 'بخور عود ملكي فاخر - عبوة 50 جرام',
+                'product_category_id' => $categories['بخور العود والمعمول'] ?? null,
+                'product_type' => 'bukhoor',
+                'brand_or_publisher' => 'العود الملكي',
+                'author_or_origin' => 'إنتاج شرقي فاخر',
+                'stage_or_grade' => null,
+                'subject' => null,
+                'description' => 'بخور عود ملكي برائحة دافئة وثابتة مناسب للمنازل والمكاتب والمجالس.',
+                'price' => 180.00,
+                'discount_price' => 155.00,
+                'quantity' => 45,
+                'weight' => 50.00,
+                'unit' => 'عبوة',
+                'featured' => true,
+                'status' => true,
+            ],
+            [
+                'product_code' => 'BKH-002',
+                'name' => 'معمول الدواسر الأصلي بالمسك والعنبر',
+                'product_category_id' => $categories['بخور العود والمعمول'] ?? null,
+                'product_type' => 'bukhoor',
+                'brand_or_publisher' => 'نفحات العود',
+                'author_or_origin' => 'خليط عود ومسك وعنبر',
+                'stage_or_grade' => null,
+                'subject' => null,
+                'description' => 'معمول بخور فاخر غني بالمسك والعنبر مع فوحان يدوم طويلاً.',
+                'price' => 140.00,
+                'discount_price' => null,
+                'quantity' => 30,
+                'weight' => 75.00,
+                'unit' => 'برطمان',
+                'featured' => true,
+                'status' => true,
+            ],
+            [
+                'product_code' => 'BKH-003',
+                'name' => 'مبخرة خشبية مزخرفة مع علبة فحم سريع الاشتعال',
+                'product_category_id' => $categories['المباخر والفحم'] ?? null,
+                'product_type' => 'bukhoor',
+                'brand_or_publisher' => 'تراثيات',
+                'author_or_origin' => 'خشب طبيعي ومعدن مقاوم للحرارة',
+                'stage_or_grade' => null,
+                'subject' => null,
+                'description' => 'مبخرة أنيقة بغطاء مفرغ لتوزيع دخان البخور بشكل آمن مع عبوة فحم.',
+                'price' => 165.00,
+                'discount_price' => 145.00,
+                'quantity' => 25,
+                'weight' => 350.00,
+                'unit' => 'طقم',
+                'featured' => false,
+                'status' => true,
+            ],
+            [
+                'product_code' => 'STN-001',
+                'name' => 'طقم كشاكيل سلك A4 - 100 ورقة (5 قطع)',
+                'product_category_id' => $categories['كراسات وكشاكيل'] ?? null,
+                'product_type' => 'stationery',
+                'brand_or_publisher' => 'بريما',
+                'author_or_origin' => 'ورق 70 جم عالي الجودة',
+                'stage_or_grade' => null,
+                'subject' => null,
+                'description' => 'مجموعة من 5 كشاكيل سلك مسطرة بغلاف مقوى ألوان متنوعة.',
+                'price' => 190.00,
+                'discount_price' => 165.00,
+                'quantity' => 60,
+                'weight' => 950.00,
+                'unit' => 'باكت',
+                'featured' => false,
+                'status' => true,
+            ],
+            [
+                'product_code' => 'STN-002',
+                'name' => 'علبة أقلام جاف أزرق 0.7 مم (12 قلم)',
+                'product_category_id' => $categories['أقلام وأدوات هندسية'] ?? null,
+                'product_type' => 'stationery',
+                'brand_or_publisher' => 'Roto',
+                'author_or_origin' => 'كتابة ناعمة سريعة الجفاف',
+                'stage_or_grade' => null,
+                'subject' => null,
+                'description' => 'علبة أقلام جاف عملية للاستخدام اليومي والمدرسي والمكتبي.',
+                'price' => 75.00,
+                'discount_price' => null,
+                'quantity' => 120,
+                'weight' => 140.00,
+                'unit' => 'علبة',
+                'featured' => false,
+                'status' => true,
+            ],
+            [
+                'product_code' => 'GFT-001',
+                'name' => 'بوكس هدية فاخر (مصحف تجويد + مسك + مبخرة)',
+                'product_category_id' => $categories['أطقم هدايا ومصاحف'] ?? null,
+                'product_type' => 'gift',
+                'brand_or_publisher' => 'هدايا المكتبة',
+                'author_or_origin' => 'تغليف هدايا فاخر',
+                'stage_or_grade' => null,
+                'subject' => null,
+                'description' => 'طقم هدية متكامل يحتوي على مصحف مذهب ومسك الطهارة ومبخرة أنيقة.',
+                'price' => 450.00,
+                'discount_price' => 395.00,
+                'quantity' => 18,
+                'weight' => 1100.00,
+                'unit' => 'بوكس',
+                'featured' => true,
+                'status' => true,
+            ],
+        ];
 
-        }
-        $chunks = array_chunk($product,100);
-        foreach ($chunks as $chunk){
-            Product::insert($chunk);
+        foreach ($products as $item) {
+            $item['product_name'] = $item['name'];
+            Product::create($item);
         }
     }
 }

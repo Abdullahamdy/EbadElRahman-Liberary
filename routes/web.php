@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Backend\BackendController;
 use App\Http\Controllers\BackEnd\ManufacturingOrderController;
+use App\Http\Controllers\Backend\ProductCategoriesController;
 use App\Http\Controllers\Backend\ProductController;
 use App\Http\Controllers\backend\RoleController;
 use Illuminate\Support\Facades\Auth;
@@ -31,6 +32,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
     Route::group(['middleware' => ['auth']], function () {
         Route::get('/', [BackendController::class, 'index'])->name('index_route');
         Route::resource('manufacturing-order', ManufacturingOrderController::class);
+        Route::resource('product_categories', ProductCategoriesController::class);
         Route::resource('products', ProductController::class);
         Route::get('index', [BackendController::class, 'index'])->name('index');
         Route::resource('roles', RoleController::class);
