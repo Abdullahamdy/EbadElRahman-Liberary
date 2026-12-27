@@ -1,16 +1,85 @@
 <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
-    <div class="d-flex align-items-center justify-content-between px-2 px-md-0">
-        <a class="sidebar-brand d-flex align-items-center justify-content-center flex-grow-1" href="{{ route('admin.index') }}">
-            <div class="sidebar-brand-icon rotate-n-15">
-                <i class="fas fa-laugh-wink"></i>
-            </div>
-            <div class="sidebar-brand-text mx-3">{{ config('app.name') }}</div>
-        </a>
-        <button id="sidebarCloseMobile" type="button" class="btn btn-link text-white d-md-none p-2" aria-label="إغلاق القائمة">
-            <i class="fas fa-times"></i>
-        </button>
-    </div>
+
+<div class="d-flex align-items-center justify-content-between px-2 px-md-0">
+
+    <style>
+        .sidebar .sidebar-brand {
+            padding: 15px 5px;
+            text-decoration: none !important;
+            border: none !important;
+            outline: none !important;
+        }
+
+        /* Icon Container */
+        .sidebar .sidebar-brand-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #ffffff, #dce7ff);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        /* Colored Book Icon */
+        .sidebar .sidebar-brand-icon i {
+            font-size: 27px;
+            color: #f6a800 !important;
+            background: linear-gradient(135deg, #f6c23e, #e58b00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Brand Name */
+        .sidebar .sidebar-brand-text {
+            color: #ffffff !important;
+            font-size: 17px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* Hover Effect */
+        .sidebar .sidebar-brand:hover .sidebar-brand-icon {
+            transform: scale(1.08);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: none !important;
+        }
+
+        .sidebar .sidebar-brand:hover,
+        .sidebar .sidebar-brand:focus {
+            text-decoration: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+    </style>
+
+    <a class="sidebar-brand d-flex align-items-center justify-content-center flex-grow-1"
+       href="{{ route('admin.index') }}">
+
+        <div class="sidebar-brand-icon">
+            <i class="fas fa-book-open"></i>
+        </div>
+
+        <div class="sidebar-brand-text mx-3">
+            مكتبة عباد الرحمن
+        </div>
+
+    </a>
+
+    <button id="sidebarCloseMobile"
+            type="button"
+            class="btn btn-link text-white d-md-none p-2"
+            aria-label="إغلاق القائمة">
+        <i class="fas fa-times"></i>
+    </button>
+
+</div>
+
 
     <hr class="sidebar-divider my-0">
 
@@ -52,21 +121,7 @@
         </li>
     @endcanany
 
-    {{-- أوامر التصنيع --}}
-    @canany(['عرض أوامر التصنيع', 'إنشاء أوامر التصنيع', 'تعديل أوامر التصنيع', 'حذف أوامر التصنيع'])
-        <li class="nav-item">
-            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseOrders"
-               aria-expanded="false" aria-controls="collapseOrders">
-                <i class="fas fa-industry"></i>
-                <span>طلبات التصنيع</span>
-            </a>
-            <div id="collapseOrders" class="collapse" aria-labelledby="headingOrders" data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{ route('admin.manufacturing-order.index') }}">كل الطلبات</a>
-                </div>
-            </div>
-        </li>
-    @endcanany
+    
 
     {{-- الأدوار والصلاحيات --}}
     @canany(['عرض الأدوار', 'إنشاء الأدوار', 'تعديل الأدوار', 'حذف الأدوار'])
@@ -86,8 +141,8 @@
 
     <hr class="sidebar-divider d-none d-md-block">
 
-    <div class="text-center d-none d-md-inline">
+    <!-- <div class="text-center d-none d-md-inline">
         <button class="rounded-circle border-0" id="sidebarToggle" type="button" aria-label="تصغير القائمة"></button>
-    </div>
+    </div> -->
 
 </ul>
