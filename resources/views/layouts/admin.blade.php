@@ -22,7 +22,7 @@
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('backend/css/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('backend/css/custom.css') }}?v={{ filemtime(public_path('backend/css/custom.css')) }}">
     @yield('style')
 </head>
 
@@ -92,7 +92,7 @@
     <script src="{{ asset('backend/vendor/jquery-easing/jquery.easing.min.js') }}"></script>
 
     <!-- Custom scripts for all pages-->
-    <script src="{{ asset('backend/js/sb-admin-2.min.js') }}"></script>
+    <script src="{{ asset('backend/js/sb-admin-2.min.js') }}?v={{ filemtime(public_path('backend/js/sb-admin-2.min.js')) }}"></script>
 
     <script>
         (function ($) {
